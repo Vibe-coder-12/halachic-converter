@@ -1,6 +1,9 @@
 package org.halachicconverter;
 
+import android.content.res.Configuration;
+import android.os.Bundle;
 import android.view.KeyEvent;
+import android.view.View;
 
 import org.kivy.android.PythonActivity;
 import org.libsdl.app.SDLActivity;
@@ -14,6 +17,17 @@ import org.libsdl.app.SDLActivity;
  * closes an open list, or goes to the home screen (main.py, on_back).
  */
 public class HalachicActivity extends PythonActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // On keypad phones the system navigation bar wastes space: the physical keys do the same thing
+        if (getResources().getConfiguration().keyboard == Configuration.KEYBOARD_12KEY) {
+            getWindow().getDecorView().setSystemUiVisibility(
+                getWindow().getDecorView().getSystemUiVisibility()
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        }
+    }
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
